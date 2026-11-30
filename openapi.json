@@ -2529,6 +2529,17 @@
                       "null"
                     ]
                   },
+                  "shmSize": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9]\\d*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "title": {
                     "type": [
                       "string",
@@ -25473,6 +25484,17 @@
                       "null"
                     ]
                   },
+                  "shmSize": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9]\\d*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "externalPort": {
                     "type": [
                       "number",
@@ -27577,6 +27599,17 @@
                     "type": [
                       "string",
                       "null"
+                    ]
+                  },
+                  "shmSize": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9]\\d*$"
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "externalPort": {
@@ -30398,6 +30431,17 @@
                     "type": [
                       "string",
                       "null"
+                    ]
+                  },
+                  "shmSize": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9]\\d*$"
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "externalPort": {
@@ -37757,6 +37801,17 @@
                       "null"
                     ]
                   },
+                  "shmSize": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9]\\d*$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "applicationStatus": {
                     "type": "string",
                     "enum": [
@@ -41636,6 +41691,17 @@
                     "type": [
                       "string",
                       "null"
+                    ]
+                  },
+                  "shmSize": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[1-9]\\d*$"
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "externalPort": {
