@@ -12700,6 +12700,13 @@
                   },
                   "serverId": {
                     "type": "string"
+                  },
+                  "encryptionEnabled": {
+                    "type": "boolean"
+                  },
+                  "encryptionKey": {
+                    "type": "string",
+                    "minLength": 16
                   }
                 },
                 "required": [
@@ -12833,6 +12840,13 @@
                   },
                   "serverId": {
                     "type": "string"
+                  },
+                  "encryptionEnabled": {
+                    "type": "boolean"
+                  },
+                  "encryptionKey": {
+                    "type": "string",
+                    "minLength": 16
                   }
                 },
                 "required": [
@@ -13220,6 +13234,13 @@
                   },
                   "serverId": {
                     "type": "string"
+                  },
+                  "encryptionEnabled": {
+                    "type": "boolean"
+                  },
+                  "encryptionKey": {
+                    "type": "string",
+                    "minLength": 16
                   }
                 },
                 "required": [
