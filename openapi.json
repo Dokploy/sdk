@@ -9518,6 +9518,9 @@
                             },
                             "detachDokployNetwork": {
                               "type": "boolean"
+                            },
+                            "attachDokployNetwork": {
+                              "type": "boolean"
                             }
                           },
                           "required": [
