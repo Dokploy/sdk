@@ -107,6 +107,9 @@
       "name": "gitea"
     },
     {
+      "name": "azureDevops"
+    },
+    {
       "name": "server"
     },
     {
@@ -152,109 +155,66 @@
         ],
         "parameters": [],
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "metricsConfig": {
+                  "agentConfig": {
                     "type": "object",
                     "properties": {
-                      "server": {
-                        "type": "object",
-                        "properties": {
-                          "refreshRate": {
-                            "type": "number",
-                            "minimum": 2
-                          },
-                          "port": {
-                            "type": "number",
-                            "minimum": 1
-                          },
-                          "token": {
-                            "type": "string"
-                          },
-                          "urlCallback": {
-                            "type": "string",
-                            "format": "uri"
-                          },
-                          "retentionDays": {
-                            "type": "number",
-                            "minimum": 1
-                          },
-                          "cronJob": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "thresholds": {
-                            "type": "object",
-                            "properties": {
-                              "cpu": {
-                                "type": "number",
-                                "minimum": 0
-                              },
-                              "memory": {
-                                "type": "number",
-                                "minimum": 0
-                              }
-                            },
-                            "required": [
-                              "cpu",
-                              "memory"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "refreshRate",
-                          "port",
-                          "token",
-                          "urlCallback",
-                          "retentionDays",
-                          "cronJob",
-                          "thresholds"
-                        ]
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
                       },
-                      "containers": {
+                      "token": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interval": {
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 9007199254740991
+                      },
+                      "headers": {
+                        "type": "string"
+                      },
+                      "retentionDays": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "thresholds": {
                         "type": "object",
                         "properties": {
-                          "refreshRate": {
+                          "cpu": {
                             "type": "number",
-                            "minimum": 2
+                            "minimum": 0,
+                            "maximum": 100
                           },
-                          "services": {
-                            "type": "object",
-                            "properties": {
-                              "include": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              },
-                              "exclude": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              }
-                            }
+                          "memory": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
                           }
                         },
                         "required": [
-                          "refreshRate",
-                          "services"
+                          "cpu",
+                          "memory"
                         ]
                       }
                     },
                     "required": [
-                      "server",
-                      "containers"
+                      "url",
+                      "token",
+                      "interval",
+                      "headers",
+                      "retentionDays",
+                      "thresholds"
                     ]
                   }
-                },
-                "required": [
-                  "metricsConfig"
-                ]
+                }
               }
             }
           }
@@ -298,6 +258,83 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin.getAgentSettings": {
+      "get": {
+        "operationId": "admin-getAgentSettings",
+        "tags": [
+          "admin"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
                 }
               }
             }
@@ -368,6 +405,7 @@
                       "gitlab",
                       "bitbucket",
                       "gitea",
+                      "azure-devops",
                       "drop"
                     ]
                   }
@@ -1928,6 +1966,129 @@
         }
       }
     },
+    "/application.saveAzureDevopsProvider": {
+      "post": {
+        "operationId": "application-saveAzureDevopsProvider",
+        "tags": [
+          "application"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "applicationId": {
+                    "type": "string"
+                  },
+                  "azureDevopsBuildPath": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsProject": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsRepository": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsBranch": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z0-9._\\-/#]+$"
+                  },
+                  "enableSubmodules": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "applicationId",
+                  "azureDevopsBuildPath",
+                  "azureDevopsProject",
+                  "azureDevopsRepository",
+                  "azureDevopsId",
+                  "azureDevopsBranch"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/application.saveDockerProvider": {
       "post": {
         "operationId": "application-saveDockerProvider",
@@ -2610,6 +2771,7 @@
                       "gitlab",
                       "bitbucket",
                       "gitea",
+                      "azure-devops",
                       "drop"
                     ]
                   },
@@ -2748,6 +2910,30 @@
                     ]
                   },
                   "bitbucketBuildPath": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsProject": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsRepository": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsBranch": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsBuildPath": {
                     "type": [
                       "string",
                       "null"
@@ -3410,6 +3596,12 @@
                     ]
                   },
                   "bitbucketId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsId": {
                     "type": [
                       "string",
                       "null"
@@ -4568,101 +4760,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/error.FORBIDDEN"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/application.readAppMonitoring": {
-      "get": {
-        "operationId": "application-readAppMonitoring",
-        "tags": [
-          "application"
-        ],
-        "security": [
-          {
-            "Authorization": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "appName",
-            "schema": {
-              "type": "string",
-              "minLength": 1
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "serviceId",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid input data",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.BAD_REQUEST"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Authorization not provided",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Insufficient access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.FORBIDDEN"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.NOT_FOUND"
                 }
               }
             }
@@ -8984,6 +9081,7 @@
                       "gitlab",
                       "bitbucket",
                       "gitea",
+                      "azure-devops",
                       "raw"
                     ]
                   }
@@ -9201,6 +9299,7 @@
                       "gitlab",
                       "bitbucket",
                       "gitea",
+                      "azure-devops",
                       "raw"
                     ]
                   },
@@ -9359,6 +9458,37 @@
                       }
                     ]
                   },
+                  "azureDevopsProject": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsRepository": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsBranch": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[a-zA-Z0-9._\\-/#]+$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "customGitUrl": {
                     "type": [
                       "string",
@@ -9495,6 +9625,12 @@
                     ]
                   },
                   "giteaId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "azureDevopsId": {
                     "type": [
                       "string",
                       "null"
@@ -13036,9 +13172,6 @@
                       "null"
                     ]
                   },
-                  "accessKey": {
-                    "type": "string"
-                  },
                   "bucket": {
                     "type": "string"
                   },
@@ -13046,9 +13179,6 @@
                     "type": "string"
                   },
                   "endpoint": {
-                    "type": "string"
-                  },
-                  "secretAccessKey": {
                     "type": "string"
                   },
                   "additionalFlags": {
@@ -13066,6 +13196,14 @@
                       }
                     ]
                   },
+                  "accessKey": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "secretAccessKey": {
+                    "default": "",
+                    "type": "string"
+                  },
                   "serverId": {
                     "type": "string"
                   },
@@ -13080,11 +13218,9 @@
                 "required": [
                   "name",
                   "provider",
-                  "accessKey",
                   "bucket",
                   "region",
                   "endpoint",
-                  "secretAccessKey",
                   "additionalFlags"
                 ]
               }
@@ -13176,9 +13312,6 @@
                       "null"
                     ]
                   },
-                  "accessKey": {
-                    "type": "string"
-                  },
                   "bucket": {
                     "type": "string"
                   },
@@ -13186,9 +13319,6 @@
                     "type": "string"
                   },
                   "endpoint": {
-                    "type": "string"
-                  },
-                  "secretAccessKey": {
                     "type": "string"
                   },
                   "additionalFlags": {
@@ -13206,6 +13336,14 @@
                       }
                     ]
                   },
+                  "accessKey": {
+                    "default": "",
+                    "type": "string"
+                  },
+                  "secretAccessKey": {
+                    "default": "",
+                    "type": "string"
+                  },
                   "serverId": {
                     "type": "string"
                   },
@@ -13220,11 +13358,9 @@
                 "required": [
                   "name",
                   "provider",
-                  "accessKey",
                   "bucket",
                   "region",
                   "endpoint",
-                  "secretAccessKey",
                   "additionalFlags"
                 ]
               }
@@ -13561,9 +13697,6 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "accessKey": {
-                    "type": "string"
-                  },
                   "bucket": {
                     "type": "string"
                   },
@@ -13571,9 +13704,6 @@
                     "type": "string"
                   },
                   "endpoint": {
-                    "type": "string"
-                  },
-                  "secretAccessKey": {
                     "type": "string"
                   },
                   "destinationId": {
@@ -13600,6 +13730,12 @@
                       }
                     ]
                   },
+                  "accessKey": {
+                    "type": "string"
+                  },
+                  "secretAccessKey": {
+                    "type": "string"
+                  },
                   "serverId": {
                     "type": "string"
                   },
@@ -13613,11 +13749,9 @@
                 },
                 "required": [
                   "name",
-                  "accessKey",
                   "bucket",
                   "region",
                   "endpoint",
-                  "secretAccessKey",
                   "destinationId",
                   "provider",
                   "additionalFlags"
@@ -20151,6 +20285,653 @@
         }
       }
     },
+    "/azureDevops.create": {
+      "post": {
+        "operationId": "azureDevops-create",
+        "tags": [
+          "azureDevops"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "organizationUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "personalAccessToken": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "name",
+                  "organizationUrl",
+                  "personalAccessToken"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/azureDevops.one": {
+      "get": {
+        "operationId": "azureDevops-one",
+        "tags": [
+          "azureDevops"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "azureDevopsId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/azureDevops.azureDevopsProviders": {
+      "get": {
+        "operationId": "azureDevops-azureDevopsProviders",
+        "tags": [
+          "azureDevops"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/azureDevops.getRepositories": {
+      "get": {
+        "operationId": "azureDevops-getRepositories",
+        "tags": [
+          "azureDevops"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "azureDevopsId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/azureDevops.getBranches": {
+      "get": {
+        "operationId": "azureDevops-getBranches",
+        "tags": [
+          "azureDevops"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "azureDevopsId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "repository",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/azureDevops.testConnection": {
+      "post": {
+        "operationId": "azureDevops-testConnection",
+        "tags": [
+          "azureDevops"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "azureDevopsId": {
+                    "type": "string"
+                  },
+                  "organizationUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "personalAccessToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "organizationUrl"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/azureDevops.update": {
+      "post": {
+        "operationId": "azureDevops-update",
+        "tags": [
+          "azureDevops"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "azureDevopsId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "organizationUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "personalAccessToken": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "azureDevopsId",
+                  "name",
+                  "organizationUrl"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/gitProvider.getAll": {
       "get": {
         "operationId": "gitProvider-getAll",
@@ -20258,6 +21039,203 @@
                 "required": [
                   "gitProviderId",
                   "sharedWithOrganization"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gitProvider.repositoryExclusions": {
+      "get": {
+        "operationId": "gitProvider-repositoryExclusions",
+        "tags": [
+          "gitProvider"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "gitProviderId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gitProvider.updateRepositoryExclusions": {
+      "post": {
+        "operationId": "gitProvider-updateRepositoryExclusions",
+        "tags": [
+          "gitProvider"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gitProviderId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "excludedRepositories": {
+                    "maxItems": 5000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "gitProviderId",
+                  "excludedRepositories"
                 ]
               }
             }
@@ -34149,124 +35127,6 @@
         }
       }
     },
-    "/notification.receiveNotification": {
-      "post": {
-        "operationId": "notification-receiveNotification",
-        "tags": [
-          "notification"
-        ],
-        "security": [
-          {
-            "Authorization": []
-          }
-        ],
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "ServerType": {
-                    "default": "Dokploy",
-                    "type": "string",
-                    "enum": [
-                      "Dokploy",
-                      "Remote"
-                    ]
-                  },
-                  "Type": {
-                    "type": "string",
-                    "enum": [
-                      "Memory",
-                      "CPU"
-                    ]
-                  },
-                  "Value": {
-                    "type": "number"
-                  },
-                  "Threshold": {
-                    "type": "number"
-                  },
-                  "Message": {
-                    "type": "string"
-                  },
-                  "Timestamp": {
-                    "type": "string"
-                  },
-                  "Token": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "Type",
-                  "Value",
-                  "Threshold",
-                  "Message",
-                  "Timestamp",
-                  "Token"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid input data",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.BAD_REQUEST"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Authorization not provided",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Insufficient access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.FORBIDDEN"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/notification.createGotify": {
       "post": {
         "operationId": "notification-createGotify",
@@ -45983,103 +46843,62 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "metricsConfig": {
+                  "agentConfig": {
                     "type": "object",
                     "properties": {
-                      "server": {
-                        "type": "object",
-                        "properties": {
-                          "refreshRate": {
-                            "type": "number",
-                            "minimum": 2
-                          },
-                          "port": {
-                            "type": "number",
-                            "minimum": 1
-                          },
-                          "token": {
-                            "type": "string"
-                          },
-                          "urlCallback": {
-                            "type": "string",
-                            "format": "uri"
-                          },
-                          "retentionDays": {
-                            "type": "number",
-                            "minimum": 1
-                          },
-                          "cronJob": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "thresholds": {
-                            "type": "object",
-                            "properties": {
-                              "cpu": {
-                                "type": "number",
-                                "minimum": 0
-                              },
-                              "memory": {
-                                "type": "number",
-                                "minimum": 0
-                              }
-                            },
-                            "required": [
-                              "cpu",
-                              "memory"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "refreshRate",
-                          "port",
-                          "token",
-                          "urlCallback",
-                          "retentionDays",
-                          "cronJob",
-                          "thresholds"
-                        ]
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
                       },
-                      "containers": {
+                      "token": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interval": {
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 9007199254740991
+                      },
+                      "headers": {
+                        "type": "string"
+                      },
+                      "retentionDays": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "thresholds": {
                         "type": "object",
                         "properties": {
-                          "refreshRate": {
+                          "cpu": {
                             "type": "number",
-                            "minimum": 2
+                            "minimum": 0,
+                            "maximum": 100
                           },
-                          "services": {
-                            "type": "object",
-                            "properties": {
-                              "include": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              },
-                              "exclude": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              }
-                            }
+                          "memory": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
                           }
                         },
                         "required": [
-                          "refreshRate",
-                          "services"
+                          "cpu",
+                          "memory"
                         ]
                       }
                     },
                     "required": [
-                      "server",
-                      "containers"
+                      "url",
+                      "token",
+                      "interval",
+                      "headers",
+                      "retentionDays",
+                      "thresholds"
                     ]
                   }
                 },
                 "required": [
-                  "serverId",
-                  "metricsConfig"
+                  "serverId"
                 ]
               }
             }
@@ -46124,6 +46943,94 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/server.getAgentSettings": {
+      "get": {
+        "operationId": "server-getAgentSettings",
+        "tags": [
+          "server"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "serverId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
                 }
               }
             }
@@ -46608,9 +47515,9 @@
         }
       }
     },
-    "/server.getServerMetrics": {
+    "/server.getAgentMetrics": {
       "get": {
-        "operationId": "server-getServerMetrics",
+        "operationId": "server-getAgentMetrics",
         "tags": [
           "server"
         ],
@@ -46622,25 +47529,226 @@
         "parameters": [
           {
             "in": "query",
-            "name": "url",
+            "name": "serverId",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "range",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1h",
+                "12h",
+                "24h",
+                "7d",
+                "30d"
+              ]
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/server.getAgentLatestContainers": {
+      "get": {
+        "operationId": "server-getAgentLatestContainers",
+        "tags": [
+          "server"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "serverId",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/server.getAgentContainerMetrics": {
+      "get": {
+        "operationId": "server-getAgentContainerMetrics",
+        "tags": [
+          "server"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "serverId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "serviceId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "appName",
+            "schema": {
+              "type": "string",
+              "minLength": 1
             },
             "required": true
           },
           {
             "in": "query",
-            "name": "token",
+            "name": "range",
             "schema": {
-              "type": "string"
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "dataPoints",
-            "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "1h",
+                "12h",
+                "24h",
+                "7d",
+                "30d"
+              ]
             },
             "required": true
           }
@@ -48955,73 +50063,6 @@
         }
       }
     },
-    "/settings.cleanMonitoring": {
-      "post": {
-        "operationId": "settings-cleanMonitoring",
-        "tags": [
-          "settings"
-        ],
-        "security": [
-          {
-            "Authorization": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid input data",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.BAD_REQUEST"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Authorization not provided",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Insufficient access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.FORBIDDEN"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/settings.getDockerDiskUsage": {
       "get": {
         "operationId": "settings-getDockerDiskUsage",
@@ -49484,6 +50525,92 @@
                 },
                 "required": [
                   "remoteServersOnly"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings.updateS3EnvAuth": {
+      "post": {
+        "operationId": "settings-updateS3EnvAuth",
+        "tags": [
+          "settings"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
                 ]
               }
             }
@@ -55779,9 +56906,9 @@
         }
       }
     },
-    "/user.getMetricsToken": {
+    "/user.getMonitoringStatus": {
       "get": {
-        "operationId": "user-getMetricsToken",
+        "operationId": "user-getMonitoringStatus",
         "tags": [
           "user"
         ],
@@ -56452,117 +57579,6 @@
         "security": [
           {
             "Authorization": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid input data",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.BAD_REQUEST"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Authorization not provided",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Insufficient access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.FORBIDDEN"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.NOT_FOUND"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/user.getContainerMetrics": {
-      "get": {
-        "operationId": "user-getContainerMetrics",
-        "tags": [
-          "user"
-        ],
-        "security": [
-          {
-            "Authorization": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "url",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "token",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "appName",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          },
-          {
-            "in": "query",
-            "name": "dataPoints",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
           }
         ],
         "responses": {
