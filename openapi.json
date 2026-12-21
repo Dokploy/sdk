@@ -164,10 +164,6 @@
                   "agentConfig": {
                     "type": "object",
                     "properties": {
-                      "url": {
-                        "type": "string",
-                        "format": "uri"
-                      },
                       "token": {
                         "type": "string",
                         "minLength": 1
@@ -176,9 +172,6 @@
                         "type": "integer",
                         "minimum": 10,
                         "maximum": 9007199254740991
-                      },
-                      "headers": {
-                        "type": "string"
                       },
                       "retentionDays": {
                         "type": "integer",
@@ -206,10 +199,8 @@
                       }
                     },
                     "required": [
-                      "url",
                       "token",
                       "interval",
-                      "headers",
                       "retentionDays",
                       "thresholds"
                     ]
@@ -47088,10 +47079,6 @@
                   "agentConfig": {
                     "type": "object",
                     "properties": {
-                      "url": {
-                        "type": "string",
-                        "format": "uri"
-                      },
                       "token": {
                         "type": "string",
                         "minLength": 1
@@ -47100,9 +47087,6 @@
                         "type": "integer",
                         "minimum": 10,
                         "maximum": 9007199254740991
-                      },
-                      "headers": {
-                        "type": "string"
                       },
                       "retentionDays": {
                         "type": "integer",
@@ -47130,10 +47114,8 @@
                       }
                     },
                     "required": [
-                      "url",
                       "token",
                       "interval",
-                      "headers",
                       "retentionDays",
                       "thresholds"
                     ]
