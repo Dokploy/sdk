@@ -33618,6 +33618,21 @@
                   },
                   "channel": {
                     "type": "string"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -33745,6 +33760,21 @@
                   },
                   "channel": {
                     "type": "string"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -33968,6 +33998,21 @@
                   },
                   "messageThreadId": {
                     "type": "string"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -34100,6 +34145,21 @@
                   },
                   "messageThreadId": {
                     "type": "string"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -34325,6 +34385,21 @@
                   },
                   "decoration": {
                     "type": "boolean"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -34452,6 +34527,21 @@
                   },
                   "decoration": {
                     "type": "boolean"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -34691,6 +34781,21 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -34842,6 +34947,21 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -35094,6 +35214,21 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -35230,6 +35365,21 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -35719,6 +35869,21 @@
                   },
                   "decoration": {
                     "type": "boolean"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -35856,6 +36021,21 @@
                   },
                   "decoration": {
                     "type": "boolean"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -36093,6 +36273,21 @@
                   "priority": {
                     "type": "number",
                     "minimum": 1
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -36230,6 +36425,21 @@
                   "priority": {
                     "type": "number",
                     "minimum": 1
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -36454,6 +36664,21 @@
                   "serverThreshold": {
                     "type": "boolean"
                   },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "webhookUrl": {
                     "type": "string",
                     "format": "uri"
@@ -36582,6 +36807,21 @@
                   },
                   "serverThreshold": {
                     "type": "boolean"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "webhookUrl": {
                     "type": "string",
@@ -36808,6 +37048,21 @@
                   "serverThreshold": {
                     "type": "boolean"
                   },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "endpoint": {
                     "type": "string",
                     "minLength": 1
@@ -36931,6 +37186,21 @@
                   },
                   "serverThreshold": {
                     "type": "boolean"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "endpoint": {
                     "type": "string",
@@ -37166,6 +37436,21 @@
                   "webhookUrl": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -37289,6 +37574,21 @@
                   "webhookUrl": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -37502,6 +37802,21 @@
                   "webhookUrl": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -37625,6 +37940,21 @@
                   "webhookUrl": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "notificationId": {
                     "type": "string",
@@ -37835,6 +38165,21 @@
                   "serverThreshold": {
                     "type": "boolean"
                   },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "userKey": {
                     "type": "string",
                     "minLength": 1
@@ -38030,6 +38375,21 @@
                   },
                   "serverThreshold": {
                     "type": "boolean"
+                  },
+                  "projectIds": {
+                    "anyOf": [
+                      {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
