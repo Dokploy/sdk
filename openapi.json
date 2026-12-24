@@ -58731,6 +58731,206 @@
                       "organizationId"
                     ]
                   },
+                  "access": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "readOnly"
+                          },
+                          "resources": {
+                            "default": null,
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "accessedProjects": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "accessedEnvironments": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "accessedServices": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "accessedProjects",
+                                  "accessedEnvironments",
+                                  "accessedServices"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "custom"
+                          },
+                          "capabilities": {
+                            "type": "object",
+                            "properties": {
+                              "canCreateProjects": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canDeleteProjects": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canCreateEnvironments": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canDeleteEnvironments": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canCreateServices": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canDeleteServices": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canAccessToDocker": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canAccessToTraefikFiles": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canAccessToSSHKeys": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "canAccessToGitProviders": {
+                                "default": false,
+                                "type": "boolean"
+                              }
+                            }
+                          },
+                          "resources": {
+                            "default": null,
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "accessedProjects": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "accessedEnvironments": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "accessedServices": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "accessedProjects",
+                                  "accessedEnvironments",
+                                  "accessedServices"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "capabilities"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "role"
+                          },
+                          "role": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "resources": {
+                            "default": null,
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "accessedProjects": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "accessedEnvironments": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "accessedServices": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "accessedProjects",
+                                  "accessedEnvironments",
+                                  "accessedServices"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "role"
+                        ]
+                      }
+                    ],
+                    "type": "object"
+                  },
                   "rateLimitEnabled": {
                     "type": "boolean"
                   },
