@@ -2692,24 +2692,6 @@
                       }
                     ]
                   },
-                  "title": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
-                  "enabled": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ]
-                  },
-                  "subtitle": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
                   "command": {
                     "type": [
                       "string",
@@ -8229,12 +8211,6 @@
                   "privateKey": {
                     "type": "string",
                     "minLength": 1
-                  },
-                  "autoRenew": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ]
                   },
                   "organizationId": {
                     "type": "string"
@@ -19684,9 +19660,6 @@
                   "scopes": {
                     "type": "string"
                   },
-                  "lastAuthenticatedAt": {
-                    "type": "number"
-                  },
                   "name": {
                     "type": "string",
                     "minLength": 1
@@ -20261,9 +20234,6 @@
                   },
                   "scopes": {
                     "type": "string"
-                  },
-                  "lastAuthenticatedAt": {
-                    "type": "number"
                   },
                   "name": {
                     "type": "string",
@@ -22921,7 +22891,6 @@
                   "appName",
                   "dockerImage",
                   "environmentId",
-                  "description",
                   "databaseUser",
                   "databasePassword",
                   "sqldNode",
@@ -46005,12 +45974,6 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "description": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
                   "ipAddress": {
                     "type": "string"
                   },
@@ -46040,7 +46003,6 @@
                 },
                 "required": [
                   "name",
-                  "description",
                   "ipAddress",
                   "port",
                   "username",
@@ -46130,10 +46092,6 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 100
-                  },
-                  "description": {
-                    "type": "string",
-                    "maxLength": 200
                   },
                   "serverType": {
                     "default": "deploy",
@@ -47797,12 +47755,6 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "description": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
                   "serverId": {
                     "type": "string",
                     "minLength": 1
@@ -47839,7 +47791,6 @@
                 },
                 "required": [
                   "name",
-                  "description",
                   "serverId",
                   "ipAddress",
                   "port",
@@ -70602,12 +70553,6 @@
                   "name": {
                     "type": "string"
                   },
-                  "description": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
-                  },
                   "cronExpression": {
                     "type": "string"
                   },
@@ -70763,12 +70708,6 @@
                   },
                   "name": {
                     "type": "string"
-                  },
-                  "description": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
                   },
                   "cronExpression": {
                     "type": "string"
