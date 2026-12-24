@@ -54610,9 +54610,21 @@
                 "type": "object",
                 "properties": {
                   "cronExpression": {
-                    "type": [
-                      "string",
-                      "null"
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "string",
+                            "const": ""
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   }
                 },
