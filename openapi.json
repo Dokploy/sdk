@@ -71453,7 +71453,13 @@
                       "application",
                       "compose",
                       "server",
-                      "dokploy-server"
+                      "dokploy-server",
+                      "postgres",
+                      "mysql",
+                      "mariadb",
+                      "mongo",
+                      "redis",
+                      "libsql"
                     ]
                   },
                   "command": {
@@ -71472,6 +71478,42 @@
                     ]
                   },
                   "composeId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postgresId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mysqlId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mariadbId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mongoId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "redisId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "libsqlId": {
                     "type": [
                       "string",
                       "null"
@@ -71609,7 +71651,13 @@
                       "application",
                       "compose",
                       "server",
-                      "dokploy-server"
+                      "dokploy-server",
+                      "postgres",
+                      "mysql",
+                      "mariadb",
+                      "mongo",
+                      "redis",
+                      "libsql"
                     ]
                   },
                   "command": {
@@ -71628,6 +71676,42 @@
                     ]
                   },
                   "composeId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postgresId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mysqlId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mariadbId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mongoId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "redisId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "libsqlId": {
                     "type": [
                       "string",
                       "null"
@@ -71833,7 +71917,13 @@
                 "application",
                 "compose",
                 "server",
-                "dokploy-server"
+                "dokploy-server",
+                "postgres",
+                "mysql",
+                "mariadb",
+                "mongo",
+                "redis",
+                "libsql"
               ]
             },
             "required": true
