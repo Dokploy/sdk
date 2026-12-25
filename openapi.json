@@ -60368,6 +60368,28 @@
                           "appId",
                           "env"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
+                        ]
                       }
                     ],
                     "type": "object"
@@ -60749,6 +60771,28 @@
                           "token",
                           "appId",
                           "env"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
                         ]
                       }
                     ],
@@ -61378,6 +61422,28 @@
                           "token",
                           "appId",
                           "env"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
                         ]
                       }
                     ],
