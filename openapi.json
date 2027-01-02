@@ -14249,6 +14249,23 @@
                           "providerType",
                           "apiToken"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "digitalocean"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
                       }
                     ],
                     "type": "object"
@@ -14477,6 +14494,23 @@
                           "providerType": {
                             "type": "string",
                             "const": "hetzner"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "digitalocean"
                           },
                           "apiToken": {
                             "type": "string",
@@ -14962,6 +14996,23 @@
                           "providerType": {
                             "type": "string",
                             "const": "hetzner"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "digitalocean"
                           },
                           "apiToken": {
                             "type": "string",
